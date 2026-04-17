@@ -22,7 +22,7 @@ body {
     position: fixed;
     top: 20px;
     left: 20px;
-    background: rgba(0, 0, 0, 0.8);
+    background: rgba(0, 0, 0, 0.85);
     padding: 20px;
     border-radius: 10px;
     color: #fff;
@@ -30,6 +30,8 @@ body {
     backdrop-filter: blur(10px);
     border: 1px solid rgba(255, 255, 255, 0.1);
     max-width: 280px;
+    max-height: calc(100vh - 40px);
+    overflow-y: auto;
 }
 
 #controls h2 {
@@ -42,6 +44,46 @@ body {
     margin-bottom: 15px;
     font-size: 12px;
     color: #aaa;
+}
+
+.panel {
+    position: fixed;
+    background: rgba(0, 0, 0, 0.85);
+    padding: 15px;
+    border-radius: 10px;
+    color: #fff;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    display: none;
+    max-width: 280px;
+}
+
+.panel h3 {
+    margin-bottom: 15px;
+    font-size: 16px;
+    color: #4caf50;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 10px;
+}
+
+#editorPanel {
+    top: 20px;
+    left: 320px;
+}
+
+#environmentPanel {
+    top: 20px;
+    right: 20px;
+    display: block;
+}
+
+#helpPanel {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    max-width: 400px;
+    z-index: 200;
 }
 
 .control-group {
@@ -76,6 +118,59 @@ body {
     background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
 }
 
+.btn-small {
+    background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: all 0.3s;
+    flex: 1;
+}
+
+.btn-small:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(33, 150, 243, 0.4);
+}
+
+.btn-small.success {
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+}
+
+.btn-small.danger {
+    background: linear-gradient(135deg, #f44336 0%, #d32f2f 100%);
+}
+
+.btn-floating {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4caf50 0%, #2e7d32 100%);
+    color: white;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    z-index: 150;
+    box-shadow: 0 4px 15px rgba(76, 175, 80, 0.4);
+    transition: all 0.3s;
+}
+
+.btn-floating:hover {
+    transform: scale(1.1);
+    box-shadow: 0 6px 20px rgba(76, 175, 80, 0.6);
+}
+
+.button-group {
+    display: flex;
+    gap: 8px;
+    margin-top: 5px;
+}
+
 select {
     width: 100%;
     padding: 8px;
@@ -96,10 +191,14 @@ input[type="range"] {
     margin-top: 5px;
 }
 
+input[type="checkbox"] {
+    margin-right: 8px;
+}
+
 #info {
     position: fixed;
-    top: 20px;
-    right: 20px;
+    bottom: 20px;
+    left: 20px;
     background: rgba(0, 0, 0, 0.6);
     padding: 10px 15px;
     border-radius: 5px;
@@ -112,4 +211,103 @@ input[type="range"] {
 
 #coords, #height, #fps {
     color: #4caf50;
+}
+
+.instructions {
+    background: rgba(255, 193, 7, 0.2);
+    border-left: 3px solid #ffc107;
+    padding: 10px;
+    margin: 10px 0;
+    font-size: 13px;
+    color: #ffd54f;
+}
+
+.help-content {
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.help-content p {
+    margin: 10px 0 5px 0;
+}
+
+.help-content ul {
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.help-content li {
+    margin: 5px 0;
+    color: #bbb;
+}
+
+#closeHelp {
+    margin-top: 15px;
+    width: 100%;
+}
+
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(76, 175, 80, 0.5);
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(76, 175, 80, 0.8);
+}
+
+input[type="range"] {
+    -webkit-appearance: none;
+    width: 100%;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(255, 255, 255, 0.2);
+    outline: none;
+    margin-top: 8px;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #4caf50;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+    box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+input[type="range"]::-moz-range-thumb {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: #4caf50;
+    cursor: pointer;
+    border: none;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.5;
+    }
+}
+
+.editing-active {
+    animation: pulse 1s ease-in-out infinite;
 }

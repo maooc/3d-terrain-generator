@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D地形生成器</title>
+    <title>3D地形生成器 - 编辑器与环境系统</title>
     <link rel="stylesheet" href="src/main.css">
 </head>
 <body>
@@ -55,6 +55,90 @@
         <div class="control-group">
             <button id="flyModeBtn" class="btn">飞行模式</button>
         </div>
+        
+        <div class="control-group">
+            <button id="editorToggle" class="btn">开启编辑器</button>
+        </div>
+    </div>
+    
+    <div id="editorPanel" class="panel">
+        <h3>地形编辑器</h3>
+        
+        <div class="control-group">
+            <label>画笔大小: <span id="brushSizeValue">10</span></label>
+            <input type="range" id="brushSize" min="5" max="30" step="1" value="10">
+        </div>
+        
+        <div class="control-group">
+            <label>画笔强度: <span id="brushStrengthValue">2</span></label>
+            <input type="range" id="brushStrength" min="0.5" max="5" step="0.5" value="2">
+        </div>
+        
+        <div class="control-group">
+            <label>画笔模式</label>
+            <select id="brushMode">
+                <option value="raise">抬升地形</option>
+                <option value="lower">降低地形</option>
+                <option value="smooth">平滑地形</option>
+                <option value="flatten">夷平地形</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>地貌特征</label>
+            <div class="button-group">
+                <button id="addRiver" class="btn-small">添加河流</button>
+                <button id="addLake" class="btn-small">添加湖泊</button>
+                <button id="addRoad" class="btn-small">添加道路</button>
+            </div>
+        </div>
+        
+        <div id="featureControls" style="display: none;">
+            <p id="featureInstructions" class="instructions"></p>
+            <div class="button-group">
+                <button id="finishFeature" class="btn-small success">完成</button>
+                <button id="cancelFeature" class="btn-small danger">取消</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="environmentPanel" class="panel">
+        <h3>环境系统</h3>
+        
+        <div class="control-group">
+            <label>时间: <span id="timeValue">12:00</span></label>
+            <input type="range" id="timeOfDay" min="0" max="24" step="0.5" value="12">
+        </div>
+        
+        <div class="control-group">
+            <label>
+                <input type="checkbox" id="autoDayNight">
+                自动昼夜循环
+            </label>
+        </div>
+        
+        <div class="control-group">
+            <label>循环速度: <span id="daySpeedValue">1</span>x</label>
+            <input type="range" id="daySpeed" min="0.1" max="5" step="0.1" value="1">
+        </div>
+        
+        <div class="control-group">
+            <label>天气</label>
+            <select id="weather">
+                <option value="clear">晴朗</option>
+                <option value="rain">下雨</option>
+                <option value="snow">下雪</option>
+                <option value="fog">大雾</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>植被</label>
+            <div class="button-group">
+                <button id="generateVegetation" class="btn-small">生成植被</button>
+                <button id="clearVegetation" class="btn-small danger">清除植被</button>
+            </div>
+        </div>
     </div>
     
     <div id="info">
@@ -62,6 +146,34 @@
         <span id="height">高度: 0</span>
         <span id="fps">FPS: 0</span>
     </div>
+    
+    <div id="helpPanel" class="panel">
+        <h3>操作说明</h3>
+        <div class="help-content">
+            <p><strong>相机控制:</strong></p>
+            <ul>
+                <li>左键拖拽 - 旋转视角</li>
+                <li>右键拖拽 - 平移视角</li>
+                <li>滚轮 - 缩放</li>
+            </ul>
+            <p><strong>飞行模式:</strong></p>
+            <ul>
+                <li>W/S - 前进/后退</li>
+                <li>A/D - 左移/右移</li>
+                <li>Space/Shift - 上升/下降</li>
+                <li>方向键 - 旋转视角</li>
+            </ul>
+            <p><strong>编辑器:</strong></p>
+            <ul>
+                <li>开启编辑器后，点击并拖拽地形进行编辑</li>
+                <li>选择不同画笔模式改变编辑效果</li>
+                <li>添加河流/湖泊/道路时，点击地形添加路径点</li>
+            </ul>
+        </div>
+        <button id="closeHelp" class="btn-small">关闭</button>
+    </div>
+    
+    <button id="helpBtn" class="btn-floating">?</button>
     
     <script type="module" src="src/main.js"></script>
 </body>
