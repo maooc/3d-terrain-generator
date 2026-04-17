@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D地形生成器</title>
+    <link rel="stylesheet" href="src/main.css">
+</head>
+<body>
+    <div id="container"></div>
+    
+    <div id="controls">
+        <h2>3D地形生成器</h2>
+        <p>程序化生成无限地形</p>
+        
+        <div class="control-group">
+            <label>地形类型</label>
+            <select id="terrainType">
+                <option value="mountains">山脉</option>
+                <option value="hills">丘陵</option>
+                <option value="canyon">峡谷</option>
+                <option value="islands">岛屿</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <label>高度比例</label>
+            <input type="range" id="heightScale" min="5" max="50" step="1" value="20">
+        </div>
+        
+        <div class="control-group">
+            <label>细节程度</label>
+            <input type="range" id="detailLevel" min="1" max="8" step="1" value="4">
+        </div>
+        
+        <div class="control-group">
+            <label>水面高度</label>
+            <input type="range" id="waterLevel" min="-10" max="10" step="0.5" value="0">
+        </div>
+        
+        <div class="control-group">
+            <label>颜色模式</label>
+            <select id="colorMode">
+                <option value="natural">自然</option>
+                <option value="height">高度图</option>
+                <option value="temperature">温度图</option>
+                <option value="moisture">湿度图</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <button id="regenerateBtn" class="btn">重新生成</button>
+        </div>
+        
+        <div class="control-group">
+            <button id="flyModeBtn" class="btn">飞行模式</button>
+        </div>
+    </div>
+    
+    <div id="info">
+        <span id="coords">坐标: 0, 0</span>
+        <span id="height">高度: 0</span>
+        <span id="fps">FPS: 0</span>
+    </div>
+    
+    <script type="module" src="src/main.js"></script>
+</body>
+</html>
