@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>3D地形生成器</title>
+    <title>3D地形生成器 - 地图编辑器</title>
     <link rel="stylesheet" href="src/main.css">
 </head>
 <body>
@@ -55,12 +55,90 @@
         <div class="control-group">
             <button id="flyModeBtn" class="btn">飞行模式</button>
         </div>
+        
+        <hr class="divider">
+        
+        <h3>地图编辑器</h3>
+        
+        <div class="control-group">
+            <button id="editorModeBtn" class="btn">地形编辑模式</button>
+        </div>
+        
+        <div id="editorTools" class="tool-panel">
+            <div class="control-group">
+                <label>画笔工具</label>
+                <div class="tool-grid">
+                    <button class="tool-btn active" data-tool="raise" title="抬升地形">抬升</button>
+                    <button class="tool-btn" data-tool="lower" title="降低地形">降低</button>
+                    <button class="tool-btn" data-tool="smooth" title="平滑地形">平滑</button>
+                    <button class="tool-btn" data-tool="flatten" title="平整地形">平整</button>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <label>画笔大小: <span id="brushSizeValue">10</span></label>
+                <input type="range" id="brushSize" min="2" max="30" step="1" value="10">
+            </div>
+        </div>
+        
+        <div class="control-group">
+            <button id="featureModeBtn" class="btn">地貌绘制模式</button>
+        </div>
+        
+        <div id="featureTools" class="tool-panel">
+            <div class="control-group">
+                <label>地貌类型</label>
+                <div class="tool-grid">
+                    <button class="feature-btn active" data-feature="river" title="绘制河流">河流</button>
+                    <button class="feature-btn" data-feature="lake" title="绘制湖泊">湖泊</button>
+                    <button class="feature-btn" data-feature="road" title="绘制道路">道路</button>
+                </div>
+            </div>
+            <p class="hint">按住鼠标左键拖动绘制</p>
+        </div>
+        
+        <div class="control-group">
+            <button id="clearFeaturesBtn" class="btn btn-secondary">清除地貌</button>
+        </div>
+        
+        <hr class="divider">
+        
+        <h3>环境系统</h3>
+        
+        <div class="control-group">
+            <label>天气</label>
+            <select id="weather">
+                <option value="clear">晴朗</option>
+                <option value="rain">雨天</option>
+                <option value="snow">雪天</option>
+                <option value="fog">雾天</option>
+            </select>
+        </div>
+        
+        <div class="control-group">
+            <p class="info-text">
+                <strong>昼夜循环:</strong> 自动运行<br>
+                <strong>植被:</strong> 自动生成树木和草地<br>
+                <strong>云朵:</strong> 动态飘动
+            </p>
+        </div>
     </div>
     
     <div id="info">
         <span id="coords">坐标: 0, 0</span>
         <span id="height">高度: 0</span>
         <span id="fps">FPS: 0</span>
+    </div>
+    
+    <div id="help">
+        <h4>操作说明</h4>
+        <ul>
+            <li><strong>左键拖动:</strong> 旋转视角</li>
+            <li><strong>右键拖动:</strong> 平移视角</li>
+            <li><strong>滚轮:</strong> 缩放</li>
+            <li><strong>飞行模式:</strong> WASD移动, 空格上升, Shift下降</li>
+            <li><strong>编辑模式:</strong> 点击地形进行编辑</li>
+        </ul>
     </div>
     
     <script type="module" src="src/main.js"></script>
